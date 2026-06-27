@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRB - Mobilidade</title>
+    <style>
+        :root {
+            --bg-body: #f2f2f2;
+            --bg-navbar: #003d79;
+            --cor-primaria: #006cb7;
+            --cor-texto: #333;
+            --cor-borda: #ccc;
+            --verde-status: #1e8222;
+            --alerta: #f39c12;
+            --bg-card: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--cor-texto);
+        }
+
+        .navbar {
+            background-color: var(--bg-navbar);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            height: 60px;
+            color: white;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: 900;
+            font-style: italic;
+            margin-right: 30px;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand span { 
+            font-weight: normal; 
+            margin-left: 5px; 
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+            flex-grow: 1;
+            align-items: center;
+        }
+
+        .nav-menu li {
+            border-left: 1px solid rgba(255,255,255,0.3);
+            padding-left: 15px;
+        }
+        
+        .nav-menu li:first-child { 
+            border-left: none; 
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .nav-menu a:hover { 
+            opacity: 0.8; 
+        }
+
+        .nav-profile {
+            background: white;
+            color: var(--bg-navbar);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page { 
+            display: none; 
+        }
+        
+        .page.active { 
+            display: block; 
+            animation: fadeIn 0.3s ease; 
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-title {
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background-color: var(--cor-primaria);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn:hover { 
+            background-color: #005a9c; 
+        }
+        
+        .btn-danger { 
+            background-color: #c0392b; 
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--cor-borda);
+            border-radius: 4px;
+            background-color: #f9f9f9;
+        }
+
+        textarea.form-control { 
+            resize: vertical; 
+            min-height: 80px; 
+        }
+
+        .table-responsive { 
+            overflow-x: auto; 
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        table th {
+            background-color: #e9ecef;
+            font-weight: 600;
+        }
+
+        .table-dark-header th {
+            background-color: #003d79;
+            color: white;
+        }
+
+        .tabs-header {
+            display: flex;
+            background: #e0e0e0;
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background: #e0e0e0;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: #555;
+            border-right: 1px solid #ccc;
+        }
+        
+        .tab-btn:last-child { 
+            border-right: none; 
+        }
+        
+        .tab-btn.active { 
+            background: #a5a5a5; 
+            color: #fff; 
+        }
+        
+        .tabs-content-box {
+            background: white;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .grid-acompanhamento {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+        }
+
+        .profile-card {
+            text-align: center;
+        }
+
+        .profile-img-placeholder {
+            width: 150px;
+            height: 150px;
+            background: #e0e0e0;
+            margin: 0 auto 20px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #aaa;
+        }
+
+        .profile-info { 
+            text-align: left; 
+            margin-bottom: 20px; 
+            line-height: 1.8; 
+        }
+
+        .progress-tracker {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 30px 0;
+            position: relative;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .progress-dot {
+            width: 20px;
+            height: 20px;
+            background-color: var(--verde-status);
+            border-radius: 50%;
+            margin-bottom: 5px;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background-color: var(--verde-status);
+            z-index: 1;
+        }
+        
+        .progress-label { 
+            font-size: 11px; 
+            font-weight: bold; 
+            text-align: center; 
+        }
+
+        .form-split-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .terms-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #444;
+        }
+        
+        .terms-text ul { 
+            padding-left: 20px; 
+            margin: 10px 0; 
+        }
+
+        .grid-alteracao {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+        }
+
+        .card-title { 
+            font-weight: bold; 
+            margin-bottom: 15px; 
+            font-size: 16px; 
+        }
+
+        .stats-header {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .stat-box {
+            background: #e9ecef;
+            display: flex;
+            border-radius: 4px;
+            overflow: hidden;
+            font-weight: bold;
+        }
+        
+        .stat-label { 
+            background: var(--cor-primaria); 
+            color: white; 
+            padding: 10px 15px; 
+        }
+        
+        .stat-value { 
+            padding: 10px 15px; 
+            background: white; 
+            border: 1px solid #ccc;
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert-warning {
+            background-color: var(--alerta);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            gap: 5px;
+            background: #003d79;
+            padding: 10px;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .page-btn {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        
+        .page-btn.active { 
+            background: #f39c12; 
+            color: black; 
+        }
+
+        #offline-banner {
+            display: none;
+            background-color: #c0392b;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .wifi-simulator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .grid-acompanhamento, .form-split-layout, .grid-alteracao {
+                grid-template-columns: 1fr;
+            }
+            .progress-tracker { 
+                flex-direction: column; 
+                align-items: flex-start; 
+                gap: 20px; 
+            }
+            .progress-line { 
+                width: 4px; 
+                height: 80%; 
+                top: 10%; 
+                left: 18px; 
+            }
+            .progress-step { 
+                flex-direction: row; 
+                gap: 10px; 
+            }
+            .navbar { 
+                overflow-x: scroll; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="offline-banner">
+      Você está desconectado da internet. Algumas funcionalidades podem estar indisponíveis ou não serem salvas.
+    </div>
+
+    <div class="wifi-simulator">
+        <button id="wifi-toggle" class="btn" style="background-color: var(--verde-status); box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+            Wi-Fi: Ligado
+        </button>
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-brand"><img src="img/img.png" style="width: 100px; height: auto;" alt="Logo"></div>
+        <ul class="nav-menu">
+            <li><a href="#" class="nav-link" data-target="page-acompanhamento">Serviços</a></li>
+            <li><a href="#" class="nav-link" data-target="page-liberar">Liberar Cartão</a></li>
+            <li><a href="#" class="nav-link" data-target="page-2avia">2ª via</a></li>
+            <li><a href="#" class="nav-link" data-target="page-extensao">Extensão de acesso</a></li>
+            <li><a href="#" class="nav-link" data-target="page-alteracao">Alteração de dados</a></li>
+            <li><a href="#" class="nav-link" data-target="page-retirada">Retirada de Cartão</a></li>
+            <li><a href="#" class="nav-link" data-target="page-faq">FAQ</a></li>
+            <li><a href="#" class="nav-link" data-target="page-acessos">Meus acessos</a></li>
+        </ul>
+        <div class="nav-profile">👤</div>
+    </nav>
+
+    <main>
+        <section id="page-acompanhamento" class="page active">
+            <h1 class="page-title">Acompanhamento de Cadastro</h1>
+            <div class="grid-acompanhamento">
+                
+                <div class="card profile-card">
+                    <div class="profile-img-placeholder">👤</div>
+                    <div class="profile-info">
+                        <p><strong>Nome:</strong> </p>
+                        <p><strong>CPF:</strong> </p>
+                        <p><strong>Telefone:</strong> </p>
+                    </div>
+                    <button class="btn" style="width: 100%;">Redefinir Senha</button>
+                </div>
+
+                <div>
+                    <div class="tabs-header">
+                        <button class="tab-btn active">Status</button>
+                        <button class="tab-btn">Dados cadastrados</button>
+                        <button class="tab-btn">Historico</button>
+                        <button class="tab-btn">Frequencia</button>
+                    </div>
+                    <div class="tabs-content-box">
+                        <p style="font-size: 14px; margin-bottom: 20px;">Segue abaixo a descrição do status do seu cadastro e data da última atualização:</p>
+                        
+                        <h4 style="margin-bottom: 10px;">Status do Cadastro:</h4>
+                        <div class="progress-tracker">
+                            <div class="progress-line"></div>
+                            <div class="progress-step">
+                                <div class="progress-dot"></div>
+                                <span class="progress-label">Aberto</span>
+                            </div>
+                            <div class="progress-step">
+                                <div class="progress-dot"></div>
+                                <span class="progress-label">Em Análise</span>
+                            </div>
+                            <div class="progress-step">
+                                <div class="progress-dot"></div>
+                                <span class="progress-label">Aprovado</span>
+                            </div>
+                        </div>
+
+                        <h4 style="margin-bottom: 10px; margin-top: 30px;">Status do Benefício:</h4>
+                        <div class="progress-tracker">
+                            <div class="progress-line"></div>
+                            <div class="progress-step"><div class="progress-dot"></div><span class="progress-label">Status Cadastro</span></div>
+                            <div class="progress-step"><div class="progress-dot"></div><span class="progress-label">Cartão Ativo</span></div>
+                            <div class="progress-step"><div class="progress-dot"></div><span class="progress-label">Matrícula Ativa</span></div>
+                            <div class="progress-step"><div class="progress-dot"></div><span class="progress-label">Semestre Válido</span></div>
+                            <div class="progress-step"><div class="progress-dot"></div><span class="progress-label">Benefício Liberado</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-2avia" class="page">
+            <h1 class="page-title">2ª Via de Cartão</h1>
+            
+            <div class="tabs-header" style="width: fit-content;">
+                <button class="tab-btn" style="background: white;">Acompanhar Solicitações</button>
+                <button class="tab-btn active" style="background: #a5a5a5;">Nova Solicitação</button>
+            </div>
+            
+            <div class="card" style="border-radius: 0 8px 8px 8px;">
+                <h2 style="margin-bottom: 20px;">Solicitação de 2ª Via PLE</h2>
+                <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 20px;">
+                
+                <div class="form-split-layout">
+                    <div class="terms-text">
+                        <h3>Termo de uso</h3>
+                        <p>Para solicitar a segunda via do seu cartão com benefício do Passe Livre Estudantil, é obrigatório o aceite deste Termo de Uso.</p>
+                        <br>
+                        <p>O prazo para o fornecimento da 2ª via do cartão é de até 10 dias úteis a partir da solicitação;</p>
+                        <br>
+                        <p>A taxa de emissão da 2ª via do cartão passe livre estudantil é de R$ 5,40;</p>
+                        <br>
+                        <p>Os seguintes documentos deverão ser anexados:</p>
+                        <ul>
+                            <li>Comprovante de pagamento da taxa de 2ª via: comprovante depósito identificado com o CPF do estudante, na Conta Corrente nº 027-049239-9, em nome do BRB – Banco de Brasília SA;</li>
+                            <li>Boletim de ocorrência (no caso de perda, furto ou roubo);</li>
+                        </ul>
+                        <p>Após a aprovação, a entrega do cartão será agendada e o estudante receberá um e-mail com a data e o local para retirada.</p>
+                        <br>
+                        <p>A segunda via será entregue ao beneficiário ou, em caso de menor de idade, ao responsável.</p>
+                        <p><strong>Eu declaro ter lido e estar ciente do termo acima e concordar integralmente com todas as suas cláusulas.</strong></p>
+                    </div>
+
+                    <div>
+                        <ul class="terms-text" style="margin-bottom: 20px;">
+                            <li>Ao enviar a sua solicitação de segunda via, você se responsabiliza pelas informações aqui prestadas. Informamos também que o envio dessa solicitação incorrerá no BLOQUEIO IMEDIATO do seu cartão!</li>
+                        </ul>
+
+                        <div class="form-group">
+                            <label>Motivo da Solicitação:</label>
+                            <select id="motivo-2via" class="form-control" style="width: 50%;">
+                                <option value=""></option>
+                                <option value="perda">Perda</option>
+                                <option value="roubo">Roubo</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Nome do estudante:</label>
+                            <input type="text" id="nome-2via" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Observações:</label>
+                            <textarea id="obs-2via" class="form-control"></textarea>
+                        </div>
+
+                        <div style="text-align: right; margin-bottom: 10px;">
+                            <button class="btn">Anexar arquivo</button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table style="background: #f0f0f0;">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tamanho</th>
+                                        <th>Ação</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Comprovante via PDF</td>
+                                        <td>22,9 KB</td>
+                                        <td style="color: red; font-size: 18px; cursor: pointer;">🗑️</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Teste.file</td>
+                                        <td>Nenhum</td>
+                                        <td style="color: red; font-size: 18px; cursor: pointer;">🗑️</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div style="text-align: right; margin-top: 20px;">
+                            <button id="btn-2via" class="btn">Registrar solicitação</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-extensao" class="page">
+            <h1 class="page-title">2ª Via de Cartão <span style="font-size:14px;color:#666;">(Extensão)</span></h1>
+            
+            <div class="tabs-header" style="width: fit-content;">
+                <button class="tab-btn" style="background: white;">Acompanhar Solicitações</button>
+                <button class="tab-btn active" style="background: #a5a5a5;">Nova Solicitação</button>
+            </div>
+            
+            <div class="card" style="border-radius: 0 8px 8px 8px;">
+                <h2 style="margin-bottom: 20px;">Solicitação de extensão de Acesso PLE</h2>
+                <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 20px;">
+                
+                <div class="form-split-layout">
+                    <div class="terms-text">
+                        <h3>Termo de uso</h3>
+                        <p>O prazo para análise, deferimento ou indeferimento de extensão de acessos é de 10 dias, a contar da data da solicitação.</p>
+                        <p>Para as condições apresentadas abaixo, os seguintes documentos deverão ser anexados:</p>
+                        <ul>
+                            <li>Matrícula em mais de uma Instituição de Ensino reconhecida pela Secretaria de Estado de Educação do Distrito Federal (SEDF) ou Ministério da Educação (MEC) em cursos que contemplados pela legislação</li>
+                            <li>Declaração da segunda Instituição de Ensino, que ainda não foi cadastrada, contendo no mínimo os seguintes dados: número de matrícula, curso e CPF do estudante e nome e endereço comercial da Instituição de Ensino;</li>
+                            <li>Estágio Obrigatório</li>
+                            <li>Declaração de Estágio Obrigatório contendo matrícula, nome e CPF do estudante, bem como a assinatura do supervisor do estágio obrigatório e grade horária que confirme a disciplina estágio obrigatório;</li>
+                            <li>Insuficiência de 4 acessos diários e/ou 54 acessos mensais, que respeitem o trajeto residência-escola-estágio-residência ou residência-escola-residência.</li>
+                        </ul>
+                        <p><strong>Eu declaro ter lido e estar ciente do termo acima e concordar integralmente com todas as suas cláusulas.</strong></p>
+                    </div>
+
+                    <div>
+                        <ul class="terms-text" style="margin-bottom: 20px;">
+                            <li>Utilize os espaços abaixo para anexar os documentos e inserir as informações requeridas no processo de solicitação de extensão do quantitativo de acessos PLE (Passe Livre Estudantil).</li>
+                        </ul>
+
+                        <div class="form-group">
+                            <label>Motivo da Solicitação:</label>
+                            <select id="motivo-ext" class="form-control" style="width: 50%;">
+                                <option value=""></option>
+                                <option value="estagio">Estágio Obrigatório</option>
+                                <option value="dupla_jornada">Dupla Jornada</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Nome do estudante:</label>
+                            <input type="text" id="nome-ext" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Observações:</label>
+                            <textarea id="obs-ext" class="form-control"></textarea>
+                        </div>
+
+                        <div style="text-align: right; margin-bottom: 10px;">
+                            <button class="btn">Anexar arquivo</button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table style="background: #f0f0f0;">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tamanho</th>
+                                        <th>Ação</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Comprovante via PDF</td>
+                                        <td>22,9 KB</td>
+                                        <td style="color: red; font-size: 18px; cursor: pointer;">🗑️</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Teste.file</td>
+                                        <td>Nenhum</td>
+                                        <td style="color: red; font-size: 18px; cursor: pointer;">🗑️</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div style="text-align: right; margin-top: 20px;">
+                            <button id="btn-ext" class="btn">Registrar solicitação</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-alteracao" class="page">
+            <h1 class="page-title">Alteração de dados</h1>
+            
+            <div class="grid-alteracao">
+                <div class="card">
+                    <div class="card-title">Alteração de foto</div>
+                    <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                        <div style="flex: 1;">
+                            <button class="btn" style="padding: 5px 10px; font-size: 12px; margin-bottom: 10px;">Anexar arquivo</button>
+                            <div class="profile-img-placeholder" style="width: 100px; height: 100px; font-size: 40px; margin: 0;">👤</div>
+                        </div>
+                        <div style="flex: 2; font-size: 12px; line-height: 1.5;">
+                            Com a atualização de sua foto, não haverá necessidade de nova impressão de seu cartão, caso queira o cartão com sua foto atualizada será necessário solicitar a 2ª via de seu cartão mediante o pagamento de taxa no valor de $5.40.
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 10px;">Observação:</label>
+                        <textarea class="form-control" style="min-height: 60px; background: #eee;"></textarea>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Alteração de dados cadastrais</div>
+                    
+                    <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                        <label style="width: 80px; text-align: right;">Nome social:</label>
+                        <input type="text" id="nome-alt" class="form-control" style="background: #e0e0e0; flex: 1; max-width: 300px;">
+                    </div>
+                    
+                    <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                        <label style="width: 80px; text-align: right;">Email:</label>
+                        <input type="text" id="email-alt" class="form-control" style="background: #e0e0e0; flex: 1; max-width: 300px;">
+                    </div>
+                    
+                    <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                        <label style="width: 80px; text-align: right;">Celular:</label>
+                        <input type="text" class="form-control" style="background: #e0e0e0; flex: 1; max-width: 200px;">
+                        <button class="btn" style="background: #666; padding: 6px 12px; font-size: 12px;">Adicionar</button>
+                    </div>
+
+                    <div class="table-responsive" style="margin-top: 20px;">
+                        <table class="table-dark-header">
+                            <thead>
+                                <tr>
+                                    <th>Tipo</th>
+                                    <th>Contato</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>TELEFONE</td>
+                                    <td>(XX) XXXX-XXXX</td>
+                                    <td><button class="btn btn-danger" style="padding: 4px 10px; font-size: 12px;">Remover</button></td>
+                                </tr>
+                                <tr style="background: #eee;"><td colspan="3">&nbsp;</td></tr>
+                                <tr><td colspan="3">&nbsp;</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="text-align: right; margin-top: 15px;">
+                        <button id="btn-alt" class="btn">Enviar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-retirada" class="page">
+            <h1 class="page-title">Retirada do cartão</h1>
+            
+            <div class="card">
+                <p style="margin-bottom: 20px; font-size: 14px;">É listado abaixo os agendamentos para retirada de cartão associados a sua pessoa.</p>
+                
+                <div class="table-responsive">
+                    <table style="background: #e9ecef; border-radius: 8px; overflow: hidden; text-align: center;">
+                        <thead>
+                            <tr>
+                                <th style="text-align: center; border-right: 1px solid #ccc;">Cod. TDMAX</th>
+                                <th style="text-align: center; border-right: 1px solid #ccc;">Data</th>
+                                <th style="text-align: center; border-right: 1px solid #ccc;">Horario</th>
+                                <th style="text-align: center;">Local</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td colspan="4" style="padding: 20px;"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-acessos" class="page">
+            <h1 class="page-title">Meus acessos</h1>
+            
+            <div class="card">
+                
+                <div class="stats-header">
+                    <div style="background: #e0e0e0; padding: 10px; border-radius: 8px;">
+                        <div style="text-align: center; font-weight: bold; margin-bottom: 5px;">Junho</div>
+                        <div style="display: flex; gap: 10px;">
+                            <div class="stat-box">
+                                <div class="stat-label">Limite mensal:</div>
+                                <div class="stat-value">88</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Acessos restantes</div>
+                                <div class="stat-value">74</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-bar">
+                    <label>Data Início:</label>
+                    <input type="text" class="form-control" value="01/06/2026" style="width: 100px; padding: 4px;">
+                    <label>Data Fim:</label>
+                    <input type="text" class="form-control" value="26/06/2026" style="width: 100px; padding: 4px;">
+                    <button class="btn" style="background: #00bfff; padding: 5px 10px; font-size: 12px; border-radius: 3px;">⟳ Consultar</button>
+                </div>
+
+                <div class="alert-warning">
+                    ⚠️ <strong>Atenção:</strong> A quantidade de acessos pode ser atualizada a qualquer momento, conforme a autorização dos veículos.
+                </div>
+
+                <div class="table-responsive" style="border-radius: 8px 8px 0 0; overflow: hidden;">
+                    <table class="table-dark-header" style="margin-top: 0;">
+                        <thead>
+                            <tr>
+                                <th>Dia</th>
+                                <th>Horário</th>
+                                <th>Linha</th>
+                                <th>Carro</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: white;"><td>25/06/2026</td><td>07:17</td><td>3212</td><td>242346</td></tr>
+                            <tr style="background: #f0f0f0;"><td>24/06/2026</td><td>09:43</td><td>3210</td><td>34342</td></tr>
+                            <tr style="background: white;"><td>22/06/2026</td><td>11:35</td><td>205.9</td><td>34434</td></tr>
+                            <tr style="background: #f0f0f0;"><td>17/06/2026</td><td>17:44</td><td>086.1</td><td>76766</td></tr>
+                            <tr style="background: white;"><td>16/06/2026</td><td>10:19</td><td>2240</td><td>43674</td></tr>
+                            <tr style="background: #f0f0f0;"><td>14/06/2026</td><td>07:18</td><td>2240</td><td>23458</td></tr>
+                            <tr style="background: white;"><td>05/06/2026</td><td>09:33</td><td>206.9</td><td>42566</td></tr>
+                            <tr style="background: #f0f0f0;"><td>04/06/2026</td><td>12:43</td><td>3210</td><td>86744</td></tr>
+                            <tr style="background: white;"><td>03/06/2026</td><td>09:18</td><td>3212</td><td>635678</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination">
+                    <button class="page-btn">|&lt;</button>
+                    <button class="page-btn">&lt;&lt;</button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">&gt;&gt;</button>
+                    <button class="page-btn">&gt;|</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-liberar" class="page"><h1 class="page-title">Liberar Cartão</h1><p>Conteúdo não fornecido nas imagens.</p></section>
+        <section id="page-faq" class="page"><h1 class="page-title">FAQ</h1><p>Conteúdo não fornecido nas imagens.</p></section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    pages.forEach(page => page.classList.remove('active'));
+                    
+                    const targetId = link.getAttribute('data-target');
+                    const targetPage = document.getElementById(targetId);
+                    
+                    if(targetPage) {
+                        targetPage.classList.add('active');
+                    }
+                });
+            });
+
+            const wifiToggle = document.getElementById('wifi-toggle');
+            const offlineBanner = document.getElementById('offline-banner');
+            let isOnline = true;
+
+            wifiToggle.addEventListener('click', () => {
+                isOnline = !isOnline;
+                if (isOnline) {
+                    wifiToggle.style.backgroundColor = 'var(--verde-status)';
+                    wifiToggle.textContent = 'Wi-Fi: Ligado';
+                    offlineBanner.style.display = 'none';
+                } else {
+                    wifiToggle.style.backgroundColor = '#c0392b';
+                    wifiToggle.textContent = 'Wi-Fi: Desligado';
+                    offlineBanner.style.display = 'block';
+                }
+            });
+
+            function setupFormValidation(buttonId, inputIds) {
+                const btn = document.getElementById(buttonId);
+                if(btn) {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        
+                        if (!isOnline) {
+                            alert('Ação negada: Você está sem conexão com a internet.');
+                            return;
+                        }
+
+                        let hasEmptyFields = false;
+                        
+                        inputIds.forEach(id => {
+                            const inputElement = document.getElementById(id);
+                            if(inputElement && inputElement.value.trim() === '') {
+                                hasEmptyFields = true;
+                            }
+                        });
+
+                        if (hasEmptyFields) {
+                            alert('Erro: Por favor, preencha todos os campos obrigatórios antes de enviar.');
+                        } else {
+                            alert('Sucesso: Solicitação enviada!');
+                        }
+                    });
+                }
+            }
+
+            setupFormValidation('btn-2via', ['motivo-2via', 'nome-2via', 'obs-2via']);
+            
+            setupFormValidation('btn-ext', ['motivo-ext', 'nome-ext', 'obs-ext']);
+            
+            setupFormValidation('btn-alt', ['nome-alt', 'email-alt']);
+        });
+    </script>
+</body>
+</html>
